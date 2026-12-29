@@ -16,7 +16,7 @@ BIN_DIR ?= dist
 BUILD_FLAGS ?= -trimpath
 LDFLAGS ?= -s -w
 
-.PHONY: all build build-linux build-windows clean \
+.PHONY: all build build-linux build-darwin build-windows clean \
 	fmt fmt-check fix fix-check tidy tidy-check \
 	lint vuln deadcode test check pre-commit precommit \
 	install-lint install-tools
@@ -100,12 +100,19 @@ precommit: pre-commit
 # 构建
 # ---------------------------------------------------------------------------
 
-build: build-linux build-windows ## 构建 linux/amd64 与 windows/amd64 产物
+build: build-linux build-darwin build-windows ## 构建 linux/amd64、darwin/arm64 与 windows/amd64 产物
 
 build-linux: ## 构建 linux/amd64 产物
 	@mkdir -p $(BIN_DIR)
 	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 $(GO) build $(BUILD_FLAGS) -ldflags "$(LDFLAGS)" \
 		-o $(BIN_DIR)/export-files-linux-amd64 ./cmd/export-files
+
+build-darwin: ## 构建 darwin/arm64 与 darwin/amd64 产物
+	@mkdir -p $(BIN_DIR)
+	CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 $(GO) build $(BUILD_FLAGS) -ldflags "$(LDFLAGS)" \
+		-o $(BIN_DIR)/export-files-darwin-arm64 ./cmd/export-files
+	CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 $(GO) build $(BUILD_FLAGS) -ldflags "$(LDFLAGS)" \
+		-o $(BIN_DIR)/export-files-darwin-amd64 ./cmd/export-files
 
 build-windows: ## 构建 windows/amd64 产物
 	@mkdir -p $(BIN_DIR)

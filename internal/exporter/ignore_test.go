@@ -91,6 +91,8 @@ func TestDefaultIgnoresCoverBinaries(t *testing.T) {
 		"a/font.woff2",
 		"a/movie.mp4",
 		"a/data.sqlite3",
+		".DS_Store",
+		"sub/.DS_Store",
 	} {
 		if !matchIgnores(defaultIgnores, rel) {
 			t.Errorf("默认规则应忽略 %q", rel)

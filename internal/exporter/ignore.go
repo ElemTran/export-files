@@ -14,7 +14,7 @@ var defaultIgnores = []string{
 	// Python 缓存与虚拟环境
 	"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", ".venv", "venv", ".tox",
 	// IDE 与构建缓存
-	".idea", ".vscode", ".gradle", ".next", ".nuxt", ".cache", "target",
+	".idea", ".vscode", ".gradle", ".next", ".nuxt", ".cache", "target", ".DS_Store",
 	// 目标文件与可执行文件
 	"*.pyc", "*.pyo", "*.pyd", "*.class", "*.o", "*.obj", "*.a", "*.lib",
 	"*.so", "*.so.*", "*.dylib", "*.dll", "*.exe", "*.wasm", "*.jar", "*.war",

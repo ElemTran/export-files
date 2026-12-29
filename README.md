@@ -97,12 +97,26 @@ $ export-files src tests docs -o output.md
 # 本机
 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o dist/export-files-linux-amd64 ./cmd/export-files
 
+# 交叉编译 macOS（Apple Silicon / Intel）
+CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "-s -w" \
+  -o dist/export-files-darwin-arm64 ./cmd/export-files
+CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath -ldflags "-s -w" \
+  -o dist/export-files-darwin-amd64 ./cmd/export-files
+
 # 交叉编译 Windows
 CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" \
   -o dist/export-files-windows-amd64.exe ./cmd/export-files
 
-# 或直接用 Makefile（同时产出两个平台）
+# 或直接用 Makefile（同时产出 Linux / macOS / Windows 产物）
 make build
+```
+
+macOS 上从 GitHub Release 下载未签名二进制时，建议先对照 Release 中的 `sha256sums.txt` 校验文件完整性；首次运行若被 Gatekeeper 拦截，可执行一次解除隔离属性：
+
+```console
+shasum -a 256 -c sha256sums.txt --ignore-missing
+xattr -dr com.apple.quarantine ./export-files-darwin-arm64
+chmod +x ./export-files-darwin-arm64
 ```
 
 产物位于 `dist/`（已在 `.gitignore` 中忽略）。
